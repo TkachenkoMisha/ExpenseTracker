@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Expense Tracker</string>
+
+    <!-- main -->
+    <string name="total_label">Total spent</string>
+    <string name="empty_list">No expenses yet.\nTap + to add your first one.</string>
+    <string name="add_expense">Add expense</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+
+    <!-- delete -->
+    <string name="delete_title">Delete expense?</string>
+    <string name="delete_message">\"%1$s\" will be permanently removed.</string>
+    <string name="deleted">Expense deleted</string>
+
+    <!-- add edit -->
+    <string name="title_new_expense">New expense</string>
+    <string name="title_edit_expense">Edit expense</string>
+    <string name="label_description">Description</string>
+    <string name="label_amount">Amount (EUR)</string>
+    <string name="label_category">Category</string>
+    <string name="label_date">Date</string>
+    <string name="hint_description">e.g. Groceries at Konzum</string>
+    <string name="hint_amount">0.00</string>
+    <string name="saved">Expense saved</string>
+
+    <!-- validation -->
+    <string name="error_description">Please enter a description</string>
+    <string name="error_amount_empty">Please enter an amount</string>
+    <string name="error_amount_invalid">Please enter a valid number</string>
+    <string name="error_amount_positive">Amount must be greater than 0</string>
+    <string name="error_date">Please enter a date</string>
+
+    <!-- categories-->
+    <string-array name="categories">
+        <item>Food</item>
+        <item>Transport</item>
+        <item>Rent</item>
+        <item>Bills</item>
+        <item>Entertainment</item>
+        <item>Health</item>
+        <item>Other</item>
+    </string-array>
+</resources>
