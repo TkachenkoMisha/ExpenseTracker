@@ -26,6 +26,7 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
     private final OnExpenseActionListener listener;
 
     public ExpenseAdapter(OnExpenseActionListener listener) {
+
         this.listener = listener;
     }
 
@@ -40,7 +41,7 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
         View itemView = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_expense, parent, false);
         return new ExpenseViewHolder(itemView);
-    }
+     }
 
     @Override
     public void onBindViewHolder(@NonNull ExpenseViewHolder holder, int position) {
@@ -73,7 +74,6 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
     }
 
     static class ExpenseViewHolder extends RecyclerView.ViewHolder {
-
         final TextView textDescription;
         final TextView textCategoryDate;
         final TextView textAmount;

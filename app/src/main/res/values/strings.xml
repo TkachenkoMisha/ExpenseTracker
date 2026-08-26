@@ -24,6 +24,7 @@
     <string name="label_date">Date</string>
     <string name="hint_description">e.g. Groceries at Konzum</string>
     <string name="hint_amount">0.00</string>
+    <string name="hint_date">Tap to select a date</string>
     <string name="saved">Expense saved</string>
 
     <!-- validation -->
@@ -31,6 +32,7 @@
     <string name="error_amount_empty">Please enter an amount</string>
     <string name="error_amount_invalid">Please enter a valid number</string>
     <string name="error_amount_positive">Amount must be greater than 0</string>
+    <string name="error_amount_format">Max 9 digits and 2 decimal places</string>
     <string name="error_date">Please enter a date</string>
 
     <!-- categories-->

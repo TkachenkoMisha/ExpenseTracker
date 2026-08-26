@@ -1,16 +1,19 @@
 package com.example.expensetracker;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.Calendar;
 import java.util.Locale;
 
 public class AddEditActivity extends AppCompatActivity {
@@ -25,6 +28,10 @@ public class AddEditActivity extends AppCompatActivity {
     private ExpenseDao expenseDao;
     private int expenseId = -1;
     private Expense currentExpense;
+
+    private final SimpleDateFormat dateFormat =
+            new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+    private final Calendar selectedDate = Calendar.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,13 +62,20 @@ public class AddEditActivity extends AppCompatActivity {
             }
         });
 
+        editDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showDatePicker();
+            }
+        });
+
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         expenseId = getIntent().getIntExtra(EXTRA_ID, -1);
 
         if (expenseId == -1) {
             setTitle(R.string.title_new_expense);
-            editDate.setText(today());
+            editDate.setText(dateFormat.format(selectedDate.getTime()));
         } else {
             setTitle(R.string.title_edit_expense);
             loadExpense(expenseId);
@@ -72,6 +86,23 @@ public class AddEditActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         finish();
         return true;
+    }
+
+    private void showDatePicker() {
+        DatePickerDialog dialog = new DatePickerDialog(
+                this,
+                new DatePickerDialog.OnDateSetListener() {
+                    @Override
+                    public void onDateSet(DatePicker view, int year, int month, int day) {
+                        selectedDate.set(year, month, day);
+                        editDate.setText(dateFormat.format(selectedDate.getTime()));
+                    }
+                },
+                selectedDate.get(Calendar.YEAR),
+                selectedDate.get(Calendar.MONTH),
+                selectedDate.get(Calendar.DAY_OF_MONTH));
+
+        dialog.show();
     }
 
     private void loadExpense(final int id) {
@@ -88,6 +119,12 @@ public class AddEditActivity extends AppCompatActivity {
                         editAmount.setText(String.valueOf(expense.getAmount()));
                         editDate.setText(expense.getDate());
                         selectCategory(expense.getCategory());
+
+                        try {
+                            selectedDate.setTime(dateFormat.parse(expense.getDate()));
+                        } catch (ParseException e) {
+                            editDate.setText(dateFormat.format(selectedDate.getTime()));
+                        }
                     }
                 });
             }
@@ -122,14 +159,13 @@ public class AddEditActivity extends AppCompatActivity {
             return;
         }
 
-        double amount;
-        try {
-            amount = Double.parseDouble(amountText);
-        } catch (NumberFormatException e) {
-            editAmount.setError(getString(R.string.error_amount_invalid));
+        if (!amountText.matches("\\d{1,9}([.,]\\d{1,2})?")) {
+            editAmount.setError(getString(R.string.error_amount_format));
             editAmount.requestFocus();
             return;
         }
+
+        double amount = Double.parseDouble(amountText.replace(',', '.'));
 
         if (amount <= 0) {
             editAmount.setError(getString(R.string.error_amount_positive));
@@ -162,9 +198,5 @@ public class AddEditActivity extends AppCompatActivity {
                 });
             }
         });
-    }
-
-    private String today() {
-        return new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(new Date());
     }
 }

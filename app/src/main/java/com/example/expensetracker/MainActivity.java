@@ -77,12 +77,20 @@ public class MainActivity extends AppCompatActivity
                     public void run() {
                         adapter.setExpenses(list);
 
-                        double sum = (total == null) ? 0.0 : total;
+                        double sum;
+                        if (total == null) {
+                            sum = 0.0;
+                        } else {
+                            sum = total;
+                        }
                         textTotal.setText(
                                 String.format(Locale.getDefault(), "%.2f EUR", sum));
 
-                        textEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
-                    }
+                        if (list.isEmpty()) {
+                            textEmpty.setVisibility(View.VISIBLE);
+                        } else {
+                            textEmpty.setVisibility(View.GONE);
+                        }                    }
                 });
             }
         });
@@ -92,7 +100,6 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     public void onEditClick(Expense expense) {
-        // Same Activity as "new expense", but this time we send the id along.
         Intent intent = new Intent(MainActivity.this, AddEditActivity.class);
         intent.putExtra(AddEditActivity.EXTRA_ID, expense.getId());
         startActivity(intent);
